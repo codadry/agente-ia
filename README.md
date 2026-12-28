@@ -1,6 +1,6 @@
 # Agente de IA con Docker: Hermes Agent
 
-Archivos del video de **Codadry**: [Hermes Agent con Docker: puse una IA a trabajar 24/7 en mi servidor](https://youtu.be/vRPyIKLUrbM)
+Archivos del video de **Codadry**: [Hermes Agent con Docker: puse una IA a trabajar 24/7 en mi servidor](https://youtu.be/VJC8t3lQWI8)
 
 Instala Hermes Agent con Docker y dale tres trabajos por Telegram:
 
