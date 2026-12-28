@@ -1,0 +1,25 @@
+# Agente de IA en tu servidor (Codadry)
+# Sin puertos abiertos y sin acceso al Docker del servidor.
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes
+    command: gateway run
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: America/Mexico_City
+    volumes:
+      - datos:/opt/data
+      - ./scripts:/opt/data/scripts:ro
+    mem_limit: 3g
+    cpus: 2
+
+  # Página de prueba: la apagamos en el video para ver la alerta
+  mi-web:
+    image: nginx:alpine
+    container_name: mi-web
+    restart: unless-stopped
+
+volumes:
+  datos:

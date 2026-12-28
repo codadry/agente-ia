@@ -1,0 +1,5 @@
+# Este es el ejemplo. Tus claves van en el archivo .env, no aqui.
+TELEGRAM_BOT_TOKEN=pega-aqui-el-token-de-BotFather
+TELEGRAM_ALLOWED_USERS=tu-id-numerico
+TELEGRAM_HOME_CHANNEL=tu-id-numerico
+OPENROUTER_API_KEY=pega-aqui-tu-clave

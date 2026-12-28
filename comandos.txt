@@ -1,0 +1,34 @@
+COMANDOS DEL VIDEO, EN ORDEN
+
+1) Crear tu archivo de claves. Después ábrelo y llénalo. No lo muestres en pantalla.
+copy env-ejemplo.txt .env
+
+2) Encender
+docker compose up -d
+
+3) Elegir el modelo (gratuito)
+docker compose exec -u hermes hermes hermes config set model.provider openrouter
+docker compose exec -u hermes hermes hermes config set model.default nvidia/nemotron-3.5-super-vl:free
+
+   Si falla o está saturado, usa este otro:
+docker compose exec -u hermes hermes hermes config set model.default nvidia/nemotron-3.5-lightning:free
+
+   Probar el modelo sin Telegram
+docker compose exec -u hermes hermes hermes chat --oneshot -Q -q "Responde solo: listo"
+
+4) Crear el vigilante
+docker compose exec -u hermes hermes hermes cron create "every 1m" --no-agent --script vigilante.py --deliver telegram --no-wrap-response --name vigilante
+
+5) Probar la alerta
+docker stop mi-web
+docker start mi-web
+
+6) Quitar el vigilante o apagar todo
+docker compose exec -u hermes hermes hermes cron remove vigilante
+docker compose down
+
+MENSAJES PARA TELEGRAM
+
+¿Cómo está mi servidor? Revisa la memoria, el disco y si http://mi-web responde. Explícamelo fácil y dime qué comandos usaste.
+
+(adjunta ventas-ejemplo.xlsx) Suma las ventas por producto, agrega una hoja con el resumen y una gráfica de barras, y regrésame el archivo.
